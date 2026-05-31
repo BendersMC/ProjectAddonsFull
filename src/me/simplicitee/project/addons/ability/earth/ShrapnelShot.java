@@ -44,6 +44,8 @@ public class ShrapnelShot extends MetalAbility implements AddonAbility {
 			m = Material.IRON_NUGGET;
 		} else if (player.getInventory().contains(Material.GOLD_NUGGET)) {
 			m = Material.GOLD_NUGGET;
+		} else if (player.getInventory().contains(Material.COPPER_NUGGET)) {
+			m = Material.COPPER_NUGGET;
 		} else {
 			return;
 		}
@@ -52,7 +54,7 @@ public class ShrapnelShot extends MetalAbility implements AddonAbility {
 		ItemStack is = player.getInventory().getItem(slot);
 		is.setAmount(is.getAmount() - 1);
 		player.getInventory().setItem(slot, is);
-		
+
 		this.speed = ProjectAddons.instance.getConfig().getDouble("Abilities.Earth.Shrapnel.Shot.Speed");
 		this.damage = ProjectAddons.instance.getConfig().getDouble("Abilities.Earth.Shrapnel.Shot.Damage");
 		this.cooldown = ProjectAddons.instance.getConfig().getLong("Abilities.Earth.Shrapnel.Shot.Cooldown");
@@ -80,15 +82,17 @@ public class ShrapnelShot extends MetalAbility implements AddonAbility {
 			m = Material.IRON_NUGGET;
 		} else if (player.getInventory().contains(Material.GOLD_NUGGET)) {
 			m = Material.GOLD_NUGGET;
+		} else if (player.getInventory().contains(Material.COPPER_NUGGET)) {
+			m = Material.COPPER_NUGGET;
 		} else {
 			return;
 		}
-		
+
 		int slot = player.getInventory().first(m);
 		ItemStack is = player.getInventory().getItem(slot);
 		is.setAmount(is.getAmount() - 1);
 		player.getInventory().setItem(slot, is);
-		
+
 		this.speed = speed;
 		this.damage = ProjectAddons.instance.getConfig().getDouble("Abilities.Earth.Shrapnel.Shot.Damage");
 		this.cooldown = ProjectAddons.instance.getConfig().getLong("Abilities.Earth.Shrapnel.Shot.Cooldown");
@@ -174,7 +178,7 @@ public class ShrapnelShot extends MetalAbility implements AddonAbility {
 	
 	@Override
 	public String getDescription() {
-		return "Use your metalbending to throw nuggets of gold and iron like pieces of shrapnel, dealing damage when they hit entities. This requires that you have gold or iron nuggets in your inventory to launch!";
+		return "Use your metalbending to throw nuggets of gold, iron, or copper like pieces of shrapnel, dealing damage when they hit entities. This requires that you have gold, iron, or copper nuggets in your inventory to launch!";
 	}
 	
 	@Override
